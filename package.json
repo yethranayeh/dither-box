@@ -2,6 +2,7 @@
   "name": "dither-box",
   "version": "0.1.0",
   "description": "Experimental library of animated dither patterns for the web.",
+  "license": "MIT",
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -18,7 +19,7 @@
       "default": "./src/specimens/*.js"
     }
   },
-  "files": ["src"],
+  "files": ["src", "index.html", "gallery", "docs", "examples"],
   "scripts": {
     "test": "node --test",
     "dev": "python3 -m http.server 8123 --bind 127.0.0.1"

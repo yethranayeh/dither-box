@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Animated dither patterns for the web.">
+  <title>Dither Studies | Dither Box</title>
+  <link rel="stylesheet" href="./gallery/style.css">
+  <link rel="stylesheet" href="./gallery/signal-palette.css">
+  <script type="module" src="./gallery/main.js"></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header">
+      <div class="header-line">
+        <p class="eyebrow">VISUAL SYSTEMS / 001</p>
+        <p class="edition" id="edition">ORDERED DITHER</p>
+      </div>
+      <div class="heading-row">
+        <h1>Dither studies</h1>
+        <p class="intro" id="intro">Animated fields drawn with a 4 × 4 Bayer matrix.</p>
+      </div>
+      <div class="header-line header-line--bottom">
+        <fieldset class="signal-palette" aria-label="Signal palette" hidden></fieldset>
+        <span>UP TO 24 FPS</span>
+      </div>
+    </header>
+
+    <noscript><p>Enable JavaScript to see the animated specimens.</p></noscript>
+    <section class="specimen-section" aria-labelledby="abstract-studies-title" hidden>
+      <div class="specimen-section-heading"><h2 id="abstract-studies-title">Abstract studies</h2></div>
+      <div class="specimen-grid" id="abstract-studies"></div>
+    </section>
+    <section class="specimen-section" aria-labelledby="system-diagrams-title" hidden>
+      <div class="specimen-section-heading"><h2 id="system-diagrams-title">System diagrams</h2></div>
+      <div class="specimen-grid" id="system-diagrams"></div>
+    </section>
+    <footer class="page-footer">
+      <span>4 × 4 ORDERED MATRIX</span>
+      <a href="./docs/">Documentation</a>
+    </footer>
+  </main>
+
+  <template id="specimen-card">
+    <article class="specimen">
+      <div class="specimen-heading">
+        <span class="specimen-number" aria-hidden="true"></span>
+        <h3></h3>
+      </div>
+      <div class="specimen-visual"><canvas class="specimen-canvas" role="img"></canvas></div>
+      <div class="specimen-caption">
+        <p></p>
+        <span aria-hidden="true"></span>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

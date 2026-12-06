@@ -6,9 +6,9 @@ Animated dither patterns for the web.
 
 ## Try it
 
-From this directory, run `python3 -m http.server 8123 --bind 127.0.0.1` and open [the Radial Sweep example](http://127.0.0.1:8123/examples/vanilla.html).
+From this directory, run `python3 -m http.server 8123 --bind 127.0.0.1` and open the [gallery](http://127.0.0.1:8123/).
 
-Use the source in a page served over HTTP:
+To use Radial Sweep in a page served from this directory:
 
 ```html
 <canvas style="width: 240px; height: 240px; image-rendering: pixelated" aria-hidden="true"></canvas>
@@ -20,4 +20,8 @@ Use the source in a page served over HTTP:
 </script>
 ```
 
-Run the development checks with `node --test`.
+See the [documentation](./docs/index.html) for installation, individual components, and the renderer API. Run the development checks with `node --test`.
+
+## License
+
+[MIT](./LICENSE)

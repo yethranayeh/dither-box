@@ -1,0 +1,58 @@
+.header-line--bottom {
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.signal-palette {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+}
+
+.signal-palette:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: 4px;
+}
+
+.signal-palette label {
+  position: relative;
+}
+
+.signal-palette input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.palette-option {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  color: var(--ink);
+  font-size: 11px;
+  letter-spacing: normal;
+  cursor: pointer;
+}
+
+.palette-swatch {
+  width: 21px;
+  height: 12px;
+  border: 1px solid var(--ink);
+  background: linear-gradient(90deg, var(--paper) 0 33.3%, var(--ink) 33.3% 66.6%, var(--palette-signal) 66.6%);
+}
+
+.signal-palette input:checked + .palette-option {
+  border-color: var(--ink);
+}
+
+.signal-palette input:focus-visible + .palette-option {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}

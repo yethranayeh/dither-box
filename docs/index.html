@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation | Dither Box</title>
+  <link rel="stylesheet" href="../gallery/style.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="doc">
+    <header>
+      <a href="../">← Gallery</a>
+      <h1>Dither Box</h1>
+      <p>Animated dither patterns for the web.</p>
+      <p><strong>Experimental.</strong> The library API may change before 1.0.</p>
+    </header>
+
+    <nav aria-label="On this page">
+      <a href="#quick-start">Quick start</a>
+      <a href="#components">Components</a>
+      <a href="#canvas">Canvas API</a>
+      <a href="#patterns">Custom patterns</a>
+    </nav>
+
+    <section aria-labelledby="quick-start">
+      <h2 id="quick-start">Quick start</h2>
+      <p>Serve the checkout over HTTP to try the <a href="../examples/vanilla.html">plain HTML example</a> and the
+        <a href="../examples/component.html">custom element example</a>.</p>
+      <p>To install a local package, run <code>pnpm pack</code> in the checkout. From your own project, add the archive:</p>
+      <pre><code>pnpm add /path/to/dither-box-0.1.0.tgz</code></pre>
+    </section>
+
+    <section aria-labelledby="components">
+      <h2 id="components">Components</h2>
+      <p>Import one specimen and register its custom element. The element has its own canvas and starts and stops with its place in the page.</p>
+      <pre><code>&lt;dither-grid-scanner signal="#195ae0"&gt;&lt;/dither-grid-scanner&gt;
+&lt;script type="module"&gt;
+  import { defineGridScanner } from "dither-box/specimens/grid-scanner";
+  defineGridScanner();
+&lt;/script&gt;</code></pre>
+      <p>Use a bundler or import map for package imports. For file-based imports, see the <a href="../examples/component.html">working example</a>.</p>
+      <dl>
+        <dt><code>signal</code></dt>
+        <dd>Changes the signal ink. A specimen's fixed spectrum keeps its colors.</dd>
+        <dt><code>background</code>, <code>foreground</code>, <code>accent</code></dt>
+        <dd>Override the specimen's palette. Use six-digit hex colors. Use <code>transparent</code> for a clear background.</dd>
+        <dt><code>pixel-scale</code></dt>
+        <dd>Sets the intended size of a raster pixel in CSS pixels. Defaults to 3, with a minimum of 4 on viewports under 750 CSS pixels.</dd>
+        <dt><code>paused</code></dt>
+        <dd>Stops playback while the attribute is present. Adding it during playback holds the current frame.</dd>
+      </dl>
+      <p>Set the element's width through CSS. It defaults to a square unless the specimen has its own ratio. Use
+        <code>--dither-aspect-ratio</code> to set a different ratio. The element is decorative by default. Give it
+        <code>role="img"</code> and an <code>aria-label</code> when it conveys information.</p>
+      <p>For a list of specimen definitions, import <code>specimens</code> from <code>dither-box/specimens</code>.</p>
+    </section>
+
+    <section aria-labelledby="canvas">
+      <h2 id="canvas">Canvas API</h2>
+      <p>Use <code>mountDither(canvas, specimen, options)</code> when you already manage a canvas. Set its CSS dimensions
+        and use <code>image-rendering: pixelated</code> to keep the raster edges sharp.</p>
+      <pre><code>import { mountDither } from "dither-box";
+import radialSweep from "dither-box/specimens/radial-sweep";
+
+const view = mountDither(document.querySelector("canvas"), radialSweep, {
+  palette: { background: "transparent" }
+});
+
+view.pause();
+view.seek(0.8);</code></pre>
+      <p>The mounted canvas pauses outside the viewport or in a hidden tab. It holds the still frame when the user
+        requests reduced motion. Set <code>autoplay: false</code> to start paused. The default still time is
+        <code>0.8</code> seconds and the default frame rate cap is <code>24</code>.</p>
+      <dl>
+        <dt><code>play()</code> and <code>pause()</code></dt>
+        <dd>Resume or hold playback. The visibility and reduced motion settings still apply.</dd>
+        <dt><code>seek(seconds)</code></dt>
+        <dd>Draw a specific time immediately.</dd>
+        <dt><code>resize()</code></dt>
+        <dd>Measure the canvas again and redraw. The mount normally handles this automatically.</dd>
+        <dt><code>setSignalColor(color)</code></dt>
+        <dd>Change the signal ink and redraw. Call it without a color to restore the default.</dd>
+        <dt><code>destroy()</code></dt>
+        <dd>Stop playback and disconnect observers and listeners. Use it when you remove a canvas you mounted yourself.</dd>
+      </dl>
+      <p>Use <code>createCanvasRenderer</code> to size and draw manually. Use <code>createRasterizer</code> to draw into
+        an RGBA buffer without a canvas or browser.</p>
+    </section>
+
+    <section aria-labelledby="patterns">
+      <h2 id="patterns">Custom patterns</h2>
+      <p>A pattern provides <code>sample(state)</code> and may define a palette. The callback receives <code>u</code>
+        and <code>v</code> in the range from 0 to 1, centered coordinates measured against the shorter side,
+        the canvas <code>aspect</code>, and <code>time</code> in seconds.</p>
+      <p>Write <code>state.value</code> from 0 to 1 for coverage and <code>state.accent</code> as a Boolean for signal ink.
+        For a fixed <code>spectrum</code>, set <code>state.spectrumIndex</code> to the color's zero-based index.
+        The rasterizer applies the 4 × 4 Bayer thresholds to convert coverage into a pattern of ink pixels.</p>
+    </section>
+  </main>
+</body>
+</html>
