@@ -1,0 +1,16 @@
+{
+  "name": "dither-box",
+  "version": "0.1.0",
+  "description": "Experimental library of animated dither patterns for the web.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.js",
+    "./specimens/*": "./src/specimens/*.js"
+  },
+  "files": ["src"],
+  "scripts": {
+    "test": "node --test",
+    "dev": "python3 -m http.server 8123 --bind 127.0.0.1"
+  }
+}

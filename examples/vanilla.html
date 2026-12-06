@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radial sweep example</title>
+  <style>
+    canvas { display: block; width: min(100%, 20rem); aspect-ratio: 1; image-rendering: pixelated; }
+  </style>
+</head>
+<body>
+  <canvas aria-hidden="true"></canvas>
+  <script type="module">
+    import { mountDither } from "../src/index.js";
+    import radialSweep from "../src/specimens/radial-sweep.js";
+
+    mountDither(document.querySelector("canvas"), radialSweep);
+  </script>
+</body>
+</html>
