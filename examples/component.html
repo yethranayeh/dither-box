@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grid Scanner component example</title>
+  <style>
+    dither-grid-scanner { width: min(100%, 20rem); }
+  </style>
+</head>
+<body>
+  <dither-grid-scanner signal="#195ae0"></dither-grid-scanner>
+  <script type="module">
+    import { defineGridScanner } from "../src/specimens/grid-scanner.js";
+
+    defineGridScanner();
+  </script>
+</body>
+</html>

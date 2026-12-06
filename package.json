@@ -5,8 +5,18 @@
   "type": "module",
   "sideEffects": false,
   "exports": {
-    ".": "./src/index.js",
-    "./specimens/*": "./src/specimens/*.js"
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./specimens": {
+      "types": "./src/specimens.d.ts",
+      "default": "./src/specimens.js"
+    },
+    "./specimens/*": {
+      "types": "./src/specimens/*.d.ts",
+      "default": "./src/specimens/*.js"
+    }
   },
   "files": ["src"],
   "scripts": {
