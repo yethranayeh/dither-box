@@ -11,47 +11,52 @@
   <script type="module" src="./gallery/main.js"></script>
 </head>
 <body>
-  <main class="page-shell">
-    <header class="page-header">
-      <div class="header-line">
-        <p class="eyebrow">VISUAL SYSTEMS / 001</p>
-        <p class="edition" id="edition">ORDERED DITHER</p>
+  <main class="mx-auto w-full max-w-[1500px] px-page-gutter pt-4.5 pb-4.5 tablet:pt-6.5">
+    <header class="mb-4.5 tablet:mb-6">
+      <div class="flex items-center justify-between gap-5 font-mono text-[9px] leading-[1.4] tracking-widest text-muted
+                  tablet:text-[10px]">
+        <p class="m-0 text-signal">VISUAL SYSTEMS / 001</p>
+        <p class="m-0" id="edition">ORDERED DITHER</p>
       </div>
-      <div class="heading-row">
-        <h1>Dither studies</h1>
-        <p class="intro" id="intro">Animated fields drawn with a 4 × 4 Bayer matrix.</p>
+      <div class="flex flex-col items-start justify-between gap-3 pt-6 pb-4.5
+                  tablet:flex-row tablet:items-end tablet:gap-7 tablet:pt-5 tablet:pb-5.5">
+        <h1 class="display-title">Dither studies</h1>
+        <p class="mx-0 mt-0 mb-[3px] max-w-[260px] text-sm leading-[1.45] text-muted
+                  tablet:max-w-[300px] tablet:text-[15px]" id="intro">Animated fields drawn with a 4 × 4 Bayer matrix.</p>
       </div>
-      <div class="header-line header-line--bottom">
-        <fieldset class="signal-palette" aria-label="Signal palette" hidden></fieldset>
+      <div class="flex flex-wrap items-center justify-between gap-x-4.5 gap-y-2 border-t border-ink pt-2.5
+                  font-mono text-[9px] leading-[1.4] tracking-widest text-muted tablet:text-[10px]">
+        <fieldset class="signal-palette m-0 min-w-0 auto-cols-max grid-flow-col gap-1 border-0 p-0" aria-label="Signal palette" hidden></fieldset>
         <span>UP TO 24 FPS</span>
       </div>
     </header>
 
     <noscript><p>Enable JavaScript to see the animated specimens.</p></noscript>
-    <section class="specimen-section" aria-labelledby="abstract-studies-title" hidden>
-      <div class="specimen-section-heading"><h2 id="abstract-studies-title">Abstract studies</h2></div>
-      <div class="specimen-grid" id="abstract-studies"></div>
+    <section aria-labelledby="abstract-studies-title" hidden>
+      <h2 class="mb-2.5 font-mono text-[11px] leading-[1.4] tracking-widest text-muted uppercase" id="abstract-studies-title">Abstract studies</h2>
+      <div class="grid grid-cols-1 border-t border-l border-ink tablet:grid-cols-2 desktop:grid-cols-4" id="abstract-studies"></div>
     </section>
-    <section class="specimen-section" aria-labelledby="system-diagrams-title" hidden>
-      <div class="specimen-section-heading"><h2 id="system-diagrams-title">System diagrams</h2></div>
-      <div class="specimen-grid" id="system-diagrams"></div>
+    <section class="mt-7.5" aria-labelledby="system-diagrams-title" hidden>
+      <h2 class="mb-2.5 font-mono text-[11px] leading-[1.4] tracking-widest text-muted uppercase" id="system-diagrams-title">System diagrams</h2>
+      <div class="grid grid-cols-1 border-t border-l border-ink tablet:grid-cols-2 desktop:grid-cols-4" id="system-diagrams"></div>
     </section>
-    <footer class="page-footer">
+    <footer class="flex flex-col items-start justify-between gap-[5px] pt-3 font-mono text-[9px] tracking-[0.08em] text-muted
+                   tablet:flex-row tablet:items-center tablet:gap-4">
       <span>4 × 4 ORDERED MATRIX</span>
-      <a href="./docs/">Documentation</a>
+      <a class="text-inherit underline-offset-[3px]" href="./docs/">Documentation</a>
     </footer>
   </main>
 
   <template id="specimen-card">
-    <article class="specimen">
-      <div class="specimen-heading">
-        <span class="specimen-number" aria-hidden="true"></span>
-        <h3></h3>
+    <article class="min-w-0 border-r border-b border-ink p-3.5 tablet:p-4">
+      <div class="mb-3 flex min-h-[25px] items-center gap-2.5">
+        <span class="flex-none font-mono text-[10px] tracking-[0.08em] text-signal" data-specimen-number aria-hidden="true"></span>
+        <h3 class="truncate text-base leading-[normal] tracking-[-0.035em]"></h3>
       </div>
-      <div class="specimen-visual"><canvas class="specimen-canvas" role="img"></canvas></div>
-      <div class="specimen-caption">
-        <p></p>
-        <span aria-hidden="true"></span>
+      <div class="specimen-visual grid place-items-center overflow-hidden"><canvas class="specimen-canvas block w-full" role="img"></canvas></div>
+      <div class="mt-3 flex min-h-[38px] items-start justify-between gap-2.5">
+        <p class="m-0 max-w-[270px] text-xs leading-[1.4] text-muted" data-specimen-caption></p>
+        <span class="flex-none font-mono text-[10px] tracking-[0.08em] text-signal" data-specimen-label aria-hidden="true"></span>
       </div>
     </article>
   </template>

@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig({
@@ -11,6 +12,7 @@ export default defineConfig({
     "examples/vanilla.html",
   ],
   plugins: [
+    tailwindcss(),
     {
       name: "dither-box-license",
       generateBundle() {

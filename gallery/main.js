@@ -17,9 +17,9 @@ function renderGroup(grid, group) {
     heading.textContent = specimen.title;
     heading.id = specimen.id;
     element.setAttribute("aria-labelledby", heading.id);
-    element.querySelector(".specimen-number").textContent = index;
-    element.querySelector(".specimen-caption p").textContent = specimen.caption;
-    element.querySelector(".specimen-caption span").textContent = `${specimen.label} / ${index}`;
+    element.querySelector("[data-specimen-number]").textContent = index;
+    element.querySelector("[data-specimen-caption]").textContent = specimen.caption;
+    element.querySelector("[data-specimen-label]").textContent = `${specimen.label} / ${index}`;
     canvas.setAttribute("aria-label", specimen.ariaLabel);
     if (specimen.aspectRatio) {
       canvas.classList.add("specimen-canvas--intrinsic-ratio");
