@@ -6,7 +6,7 @@ Animated dither patterns for the web.
 
 ## Try it
 
-From this directory, run `python3 -m http.server 8123 --bind 127.0.0.1` and open the [gallery](http://127.0.0.1:8123/).
+From the checkout, use Node.js 24 and run `npm ci` followed by `npm run dev`. Open the URL Vite prints.
 
 To use Radial Sweep in a page served from this directory:
 
@@ -20,7 +20,7 @@ To use Radial Sweep in a page served from this directory:
 </script>
 ```
 
-See the [documentation](./docs/index.html) for installation, individual components, and the renderer API. Run the development checks with `node --test`.
+See the [documentation](./docs/index.html) for installation, individual components, and the renderer API. Run `npm test` to check the library. Use `npm run build` and `npm run preview` to try the production site.
 
 ## License
 

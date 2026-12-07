@@ -22,6 +22,11 @@
   "files": ["src", "index.html", "gallery", "docs", "examples"],
   "scripts": {
     "test": "node --test",
-    "dev": "python3 -m http.server 8123 --bind 127.0.0.1"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.4.1"
   }
 }
